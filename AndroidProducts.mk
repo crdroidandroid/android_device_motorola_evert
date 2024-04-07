@@ -18,6 +18,6 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_evert.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_evert-eng \
-    lineage_evert-user \
-    lineage_evert-userdebug
+    lineage_evert-ap1a-eng \
+    lineage_evert-ap1a-user \
+    lineage_evert-ap1a-userdebug
