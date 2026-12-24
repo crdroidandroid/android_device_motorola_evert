@@ -58,8 +58,9 @@ BOARD_KERNEL_CMDLINE += loglevel=3
 # up there and the 4 MiB pool of sdm660-common runs out. Use the 64 MiB default
 # (the last swiotlb= on the command line wins).
 BOARD_KERNEL_CMDLINE += swiotlb=32768
-# The evert kernel branch (lineage-24.0-evert: lineage-24.0 plus the evert
-# device tree) lives in its own path, so payton and evert build side by side
+# The evert kernel branch (17.0-evert: the sdm660 kernel plus the evert
+# device tree and drivers) lives in its own path, so payton and evert build
+# side by side
 TARGET_KERNEL_SOURCE := kernel/motorola/sdm660-evert
 TARGET_KERNEL_CONFIG := \
     vendor/sdm660-perf_defconfig \
