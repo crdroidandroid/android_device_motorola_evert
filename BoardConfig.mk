@@ -44,6 +44,9 @@ TARGET_USES_VULKAN := true
 # HIDL
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/evert_manifest.xml
 
+# SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
 # Kernel
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
 # Only print critical messages on consoles: a boot log storm on a slow

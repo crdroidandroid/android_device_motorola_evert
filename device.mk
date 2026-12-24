@@ -53,6 +53,7 @@ TARGET_SCREEN_WIDTH := 1080
 
 # Camera
 PRODUCT_PACKAGES += \
+    libcamera_media_shim \
     libcamera_pdaf_shim
 
 # Fingerprint
