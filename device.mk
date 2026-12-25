@@ -51,11 +51,6 @@ PRODUCT_COPY_FILES += \
 TARGET_SCREEN_HEIGHT := 2160
 TARGET_SCREEN_WIDTH := 1080
 
-# Camera
-PRODUCT_PACKAGES += \
-    libcamera_media_shim \
-    libcamera_pdaf_shim
-
 # Fingerprint
 PRODUCT_PACKAGES += \
     FingerprintNavigation
