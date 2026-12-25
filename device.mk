@@ -46,14 +46,6 @@ PRODUCT_COPY_FILES += \
 TARGET_SCREEN_HEIGHT := 2160
 TARGET_SCREEN_WIDTH := 1080
 
-# Fingerprint
-PRODUCT_PACKAGES += \
-    FingerprintNavigation
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/idc/uinput-fpc.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-fpc.idc \
-    $(LOCAL_PATH)/configs/keylayout/uinput-fpc.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/uinput-fpc.kl
-
 # GMS
 ifeq ($(WITH_GMS),true)
 GMS_MAKEFILE=gms_minimal.mk
@@ -63,10 +55,6 @@ endif
 # Init
 $(foreach f,$(wildcard $(LOCAL_PATH)/rootdir/etc/init/hw/*.rc),\
         $(eval PRODUCT_COPY_FILES += $(f):$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/$(notdir $f)))
-
-# Lineage Touch HAL
-PRODUCT_PACKAGES += \
-    vendor.lineage.touch-service.sdm660
 
 # NFC
 PRODUCT_PACKAGES += \
@@ -82,10 +70,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
     frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
     frameworks/native/data/etc/com.android.nfc_extras.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.android.nfc_extras.xml \
-
-# PocketMode
-PRODUCT_PACKAGES += \
-    MotoPocketMode
 
 # Sensors
 PRODUCT_COPY_FILES += \
@@ -114,4 +98,5 @@ PRODUCT_PACKAGES_DEBUG += \
     update_engine_client
 
 # Inherit from motorola sdm660-common
+TARGET_HAS_FRONT_FINGERPRINT := true
 $(call inherit-product, device/motorola/sdm660-common/common.mk)
