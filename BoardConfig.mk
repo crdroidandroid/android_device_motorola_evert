@@ -46,12 +46,6 @@ BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
 # Only print critical messages on consoles: a boot log storm on a slow
 # console stalls printk with interrupts off. The log buffer keeps everything.
 BOARD_KERNEL_CMDLINE += loglevel=3
-
-# The Wi-Fi (icnss) and IPA bypass the SMMU with a 32-bit DMA mask, so every
-# buffer above 4 GiB bounces through swiotlb; more than half of evert's RAM is
-# up there and the 4 MiB pool of sdm660-common runs out. Use the 64 MiB default
-# (the last swiotlb= on the command line wins).
-BOARD_KERNEL_CMDLINE += swiotlb=32768
 TARGET_KERNEL_CONFIG := \
     vendor/sdm660-perf_defconfig \
     vendor/ext_config/moto-sdm660.config \
